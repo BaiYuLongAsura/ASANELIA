@@ -1,0 +1,26 @@
+ASANELIA — BIRTHDAY SLIDESHOW UPDATE
+
+CHANGED:
+- index.html: replaced the five abstract stage layers with five full-screen image elements; removed the FOLLOW THE LIGHT caption; added Asura's envelope and message modal.
+- script.js: simplified the portal journey. The portal appears after 10 seconds, and clicking it starts five still images that change every 20 seconds. The final Land of Blue Roses scene then stays for 20 seconds before Asura's envelope appears.
+- style.css: removed the cinematic stage transitions and camera movement; added full-screen image styling and envelope/message styling. Opening text disappears when the portal appears.
+- service-worker.js: cache version bumped to asanelia-v4.
+
+REQUIRED IMAGES:
+Place these five files in assets/images/:
+- birthday-stage-1.png
+- birthday-stage-2.png
+- birthday-stage-3.png
+- birthday-stage-4.png
+- birthday-stage-5.png
+
+See assets/images/BIRTHDAY-SLIDESHOW-README.txt.
+
+MUSIC:
+Place main-theme.mp3 and birthday-theme.mp3 in assets/audio/ as described in assets/audio/README.txt.
+
+TIMING:
+- Birthday opening: 10 seconds before the portal appears.
+- Each of five slideshow pictures: 20 seconds (100 seconds total).
+- Final birthday world: 20 seconds.
+- Then Asura's envelope appears; clicking it opens her message.

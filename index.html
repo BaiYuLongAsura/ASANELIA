@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ASANÉLIA — The Universe Beyond the Moon</title>
+    <meta name="description" content="Where Dreams Begin, Myths Rise, and Memories Become Stars.">
+    <meta name="theme-color" content="#050912">
+
+    <link rel="icon" href="assets/icons/asanelia-icon.png" type="image/png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- UNIVERSE BACKGROUND -->
+    <div class="universe-background" aria-hidden="true">
+        <div class="stars" id="stars"></div>
+        <div class="moon-glow"></div>
+    </div>
+
+
+    <!-- GLOBAL AUDIO CONTROLS -->
+    <div class="music-control" id="music-control" aria-label="Website music controls">
+        <button
+            class="music-toggle"
+            id="music-toggle"
+            type="button"
+            aria-label="Mute music"
+            aria-pressed="true"
+            title="Mute music"
+        >♫</button>
+        <label class="music-volume-label" for="music-volume">Volume</label>
+        <input
+            class="music-volume"
+            id="music-volume"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Music volume"
+        >
+    </div>
+
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <a href="#home" class="brand" data-screen="home">
+            <span class="brand-symbol">✧</span>
+            <span>ASANÉLIA</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <button type="button" data-screen="home">Home</button>
+            <button type="button" data-screen="explore">Explore</button>
+            <button type="button" data-screen="memories">Dreams</button>
+            <button type="button" data-screen="architect">Architect's Chamber</button>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             HOME — THE WORLD TREE
+        ====================================== -->
+        <section class="screen active" id="home">
+
+            <div class="home-world-art" aria-hidden="true">
+                <img
+                    src="assets/images/asanelia-world.png"
+                    alt=""
+                    class="world-tree-image"
+                    fetchpriority="high"
+                    decoding="async"
+                    draggable="false"
+                >
+            </div>
+
+            <div class="home-content">
+
+                <p class="eyebrow">A WORLD BEYOND IMAGINATION</p>
+
+                <h1 class="main-title">ASANÉLIA</h1>
+
+                <h2 class="subtitle">THE UNIVERSE BEYOND THE MOON</h2>
+
+                <p class="welcome-description">
+                    Where Dreams Begin, Myths Rise,
+                    and Memories Become Stars.
+                </p>
+
+                <div class="home-actions">
+                    <button
+                        class="primary-button"
+                        type="button"
+                        data-screen="explore"
+                    >
+                        Beyond the Moon
+                    </button>
+                </div>
+
+                <div class="moon-decoration" aria-hidden="true">☾</div>
+
+                <p class="home-footer">
+                    A universe where every life has a place.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             EXPLORE — CELESTIAL DRAGON ASTROLABE
+        ====================================== -->
+        <section class="screen explore-screen" id="explore" hidden>
+
+            <div class="explore-intro">
+
+                <p class="eyebrow">THE PATHS BETWEEN WORLDS</p>
+
+                <h2>The Mythical Gateways</h2>
+
+                <p>
+                    An ancient celestial mechanism guards the paths
+                    of ASANÉLIA. Turn the wheel and choose where
+                    your journey begins.
+                </p>
+
+            </div>
+
+
+            <div class="astrolabe-area">
+
+                <div class="astrolabe-instruction">
+                    <span aria-hidden="true">✧</span>
+                    DRAG THE CELESTIAL WHEEL TO EXPLORE
+                    <span aria-hidden="true">✧</span>
+                </div>
+
+
+                <div class="astrolabe-stage" id="astrolabe-stage">
+
+                    <div class="astrolabe-aura" aria-hidden="true"></div>
+
+
+                    <!-- ROTATING CELESTIAL WHEEL -->
+                    <div
+                        class="astrolabe-rotor"
+                        id="astrolabe-rotor"
+                        tabindex="0"
+                        role="group"
+                        aria-label="Celestial gateway wheel. Use arrow keys to rotate."
+                    >
+
+                        <div class="astrolabe-outer-ring" aria-hidden="true"></div>
+                        <div class="astrolabe-middle-ring" aria-hidden="true"></div>
+                        <div class="astrolabe-inner-ring" aria-hidden="true"></div>
+
+                        <div class="astrolabe-ticks" aria-hidden="true"></div>
+
+                        <div class="astrolabe-star star-one" aria-hidden="true">✧</div>
+                        <div class="astrolabe-star star-two" aria-hidden="true">✦</div>
+                        <div class="astrolabe-star star-three" aria-hidden="true">✧</div>
+                        <div class="astrolabe-star star-four" aria-hidden="true">✦</div>
+
+
+                        <!-- GATE 1: A SPECIAL DAY -->
+                        <button
+                            class="astrolabe-gate gate-special selected"
+                            type="button"
+                            data-gate="special-day"
+                            aria-label="A Special Day"
+                            aria-pressed="true"
+                        >
+                            <span class="astrolabe-gate-content">
+                                <span class="gate-symbol">☼</span>
+                                <span class="gate-name">A Special Day</span>
+                                <span class="gate-rune">✧ ☾ ✧</span>
+                            </span>
+                        </button>
+
+
+                        <!-- GATE 2: LANDS OF MYSTERIES -->
+                        <button
+                            class="astrolabe-gate gate-land"
+                            type="button"
+                            data-gate="world"
+                            aria-label="Lands of Mysteries"
+                            aria-pressed="false"
+                        >
+                            <span class="astrolabe-gate-content">
+                                <span class="gate-symbol">❖</span>
+                                <span class="gate-name">Lands of Mysteries</span>
+                                <span class="gate-rune">✦ ❈ ✦</span>
+                            </span>
+                        </button>
+
+
+                        <!-- GATE 3: DREAMS -->
+                        <button
+                            class="astrolabe-gate gate-dreams"
+                            type="button"
+                            data-gate="memories"
+                            aria-label="Dreams"
+                            aria-pressed="false"
+                        >
+                            <span class="astrolabe-gate-content">
+                                <span class="gate-symbol">☾</span>
+                                <span class="gate-name">Dreams</span>
+                                <span class="gate-rune">✧ ☽ ✧</span>
+                            </span>
+                        </button>
+
+
+                        <!-- GATE 4: WHISPERS -->
+                        <button
+                            class="astrolabe-gate gate-whispers"
+                            type="button"
+                            data-gate="whispers"
+                            aria-label="Whispers, sealed for now"
+                            aria-pressed="false"
+                        >
+                            <span class="astrolabe-gate-content">
+                                <span class="gate-symbol">✉</span>
+                                <span class="gate-name">Whispers</span>
+                                <span class="gate-rune">✧ ❀ ✧</span>
+                                <span class="gate-sealed">SEALED</span>
+                            </span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- CELESTIAL WHITE DRAGON -->
+                    <img
+                        class="astrolabe-dragon"
+                        id="astrolabe-dragon"
+                        src="assets/images/celestial-white-dragon.png"
+                        alt=""
+                        aria-hidden="true"
+                        draggable="false"
+                        decoding="async"
+                    >
+
+
+                    <!-- FIXED CENTRAL GATE -->
+                    <div class="astrolabe-center">
+
+                        <div class="center-orbit" aria-hidden="true"></div>
+
+                        <button
+                            class="selected-gate-portal"
+                            id="selected-gate-portal"
+                            type="button"
+                            aria-label="Enter A Special Day"
+                        >
+                            <img
+                                id="selected-gate-art"
+                                src="assets/images/portals/special-day-portal.png"
+                                alt="A Special Day celestial moon portal"
+                                draggable="false"
+                                decoding="async"
+                            >
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- ASTROLABE CONTROLS -->
+                <div class="astrolabe-controls">
+
+                    <button
+                        class="astrolabe-turn"
+                        id="astrolabe-left"
+                        type="button"
+                        aria-label="Rotate wheel left"
+                    >↶</button>
+
+                    <span id="astrolabe-selection" aria-live="polite">
+                        THE GOLDEN GATE IS AWAKE
+                    </span>
+
+                    <button
+                        class="astrolabe-turn"
+                        id="astrolabe-right"
+                        type="button"
+                        aria-label="Rotate wheel right"
+                    >↷</button>
+
+                </div>
+
+            </div>
+
+
+            <p class="gateway-quote">
+                “Every path holds a story. Every star remembers a journey.”
+            </p>
+
+            <button
+                class="secondary-button gateway-return"
+                type="button"
+                data-screen="home"
+            >
+                Return to the World Tree
+            </button>
+
+        </section>
+
+
+        <!-- =====================================
+             LANDS OF MYSTERIES
+        ====================================== -->
+        <section class="screen" id="world" hidden>
+
+            <div class="section-heading">
+
+                <p class="eyebrow">BEYOND THE HORIZON</p>
+
+                <h2>Lands of Mysteries</h2>
+
+                <p>
+                    Every path leads to a new wonder.
+                    Every discovery becomes part of our story.
+                </p>
+
+            </div>
+
+            <div class="location-grid" id="location-grid"></div>
+
+            <button
+                class="secondary-button back-button"
+                type="button"
+                data-screen="explore"
+            >
+                Return to the Gateways
+            </button>
+
+        </section>
+
+
+        <!-- =====================================
+             LOCATION DETAILS
+        ====================================== -->
+        <section class="screen" id="region-detail" hidden>
+
+            <div class="section-heading">
+
+                <p class="eyebrow">A PLACE IN ASANÉLIA</p>
+
+                <h2 id="region-title">Unknown Place</h2>
+
+                <p id="region-description">
+                    A new discovery awaits.
+                </p>
+
+            </div>
+
+            <div id="region-content"></div>
+
+            <button
+                class="secondary-button"
+                type="button"
+                data-screen="world"
+            >
+                Back to the Lands
+            </button>
+
+        </section>
+
+
+        <!-- =====================================
+             DREAMS
+        ====================================== -->
+        <section class="screen" id="memories" hidden>
+
+            <div class="section-heading">
+
+                <p class="eyebrow">THE LIGHT WE KEEP</p>
+
+                <h2>Dreams</h2>
+
+                <p>
+                    Some moments disappear from time,
+                    but never from the heart.
+                </p>
+
+            </div>
+
+            <div class="memory-grid" id="memory-grid"></div>
+
+            <button
+                class="secondary-button back-button"
+                type="button"
+                data-screen="explore"
+            >
+                Return to the Gateways
+            </button>
+
+        </section>
+
+
+        <!-- =====================================
+             A SPECIAL DAY — CINEMATIC JOURNEY
+        ====================================== -->
+        <section class="screen birthday-screen" id="special-day" hidden>
+
+            <div class="birthday-experience" id="birthday-experience">
+
+
+                <!-- OPENING: BIRTHDAY BACKGROUND -->
+                <div
+                    class="birthday-scene scene-opening"
+                    id="birthday-scene"
+                >
+
+                    <div class="scene-atmosphere" aria-hidden="true"></div>
+
+                    <div
+                        class="scene-particles"
+                        aria-hidden="true"
+                    ></div>
+
+
+                    <div class="scene-opening-content">
+
+                        <p class="scene-opening-eyebrow">
+                            A LITTLE WORLD OF WONDER
+                        </p>
+
+                        <h2 class="scene-opening-title">
+                            A Day Written in the Stars
+                        </h2>
+
+                        <p class="scene-opening-subtitle">
+                            Beyond the moon, where dreams bloom and beautiful memories begin.
+                        </p>
+
+                        <span
+                            class="scene-opening-symbol"
+                            aria-hidden="true"
+                        >✧</span>
+
+                    </div>
+
+
+                    <!-- TREE-SHAPED MAGICAL PORTAL -->
+                    <div
+                        class="secret-passage"
+                     id="secret-passage"
+                       role="button"
+                     tabindex="0"
+                       aria-label="Enter the birthday world"
+                    >
+
+                        <img
+                            class="passage-tree"
+                            src="assets/images/birthday-tree-portal.png"
+                            alt=""
+                            aria-hidden="true"
+                            draggable="false"
+                            decoding="async"
+                        >
+
+                        <img
+                            class="passage-ornate-frame"
+                            src="assets/images/portal-ornate-frame.png"
+                            alt=""
+                            aria-hidden="true"
+                            draggable="false"
+                            decoding="async"
+                        >
+
+                        <div class="passage-light-tornado" aria-hidden="true">
+                            <span class="tornado-light tornado-light-one"></span>
+                            <span class="tornado-light tornado-light-two"></span>
+                            <span class="tornado-light tornado-light-three"></span>
+                            <span class="tornado-core"></span>
+                        </div>
+
+                        <div class="passage-glow" aria-hidden="true"></div>
+
+                        <div
+                            class="passage-particles"
+                            aria-hidden="true"
+                        ></div>
+
+
+                    </div>
+
+
+                    <div class="scene-caption" id="scene-caption">
+                        A SPECIAL DAY
+                    </div>
+
+                    <div class="scene-title" id="scene-title">
+                        A hidden world awaits...
+                    </div>
+
+                </div>
+
+
+                <!-- FIVE FULL-SCREEN BIRTHDAY PHOTOS -->
+                <div
+                    class="birthday-stage-container"
+                    id="birthday-stage-container"
+                    aria-live="off"
+                >
+                    <div class="birthday-stage" data-stage="0" aria-hidden="true">
+                        <img src="assets/images/birthday-stage-1.png" alt="Birthday journey — scene one" draggable="false">
+                        <div class="birthday-photo-frame" aria-hidden="true"></div>
+                        <div class="birthday-photo-writing">
+                            <p class="birthday-photo-english" lang="en">A Day Made Brighter by You</p>
+                            <p class="birthday-photo-arabic" lang="ar" dir="rtl">يوم يزداد جمالا بوجودك</p>
+                        </div>
+                    </div>
+                    <div class="birthday-stage" data-stage="1" aria-hidden="true">
+                        <img src="assets/images/birthday-stage-2.png" alt="Birthday journey — scene two" draggable="false">
+                        <div class="birthday-photo-frame" aria-hidden="true"></div>
+                        <div class="birthday-photo-writing">
+                            <p class="birthday-photo-english" lang="en">May Every Dream Find Its Way to You</p>
+                            <p class="birthday-photo-arabic" lang="ar" dir="rtl">لتجد كل أحلامك طريقها إليك</p>
+                        </div>
+                    </div>
+                    <div class="birthday-stage" data-stage="2" aria-hidden="true">
+                        <img src="assets/images/birthday-stage-3.png" alt="Birthday journey — scene three" draggable="false">
+                        <div class="birthday-photo-frame" aria-hidden="true"></div>
+                        <div class="birthday-photo-writing">
+                            <p class="birthday-photo-english" lang="en">Keep Shining, Little Star</p>
+                            <p class="birthday-photo-arabic" lang="ar" dir="rtl">أبقي متألقة يا نجمتي</p>
+                        </div>
+                    </div>
+                    <div class="birthday-stage" data-stage="3" aria-hidden="true">
+                        <img src="assets/images/birthday-stage-4.png" alt="Birthday journey — scene four" draggable="false">
+                        <div class="birthday-photo-frame" aria-hidden="true"></div>
+                        <div class="birthday-photo-writing">
+                            <p class="birthday-photo-english" lang="en">A Universe of Joy Awaits You</p>
+                            <p class="birthday-photo-arabic" lang="ar" dir="rtl">ينتظرك عالم مليء بالفرح</p>
+                        </div>
+                    </div>
+                    <div class="birthday-stage" data-stage="4" aria-hidden="true">
+                        <img src="assets/images/birthday-stage-5.png" alt="Birthday journey — scene five" draggable="false">
+                        <div class="birthday-photo-frame" aria-hidden="true"></div>
+                        <div class="birthday-photo-writing">
+                            <p class="birthday-photo-english" lang="en">Happy Birthday, Sanae</p>
+                            <p class="birthday-photo-arabic" lang="ar" dir="rtl">عيد ميلاد سعيد يا سناء</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- CINEMATIC BLACKOUT -->
+                <div
+                    class="birthday-blackout"
+                    id="birthday-blackout"
+                    aria-hidden="true"
+                >
+                    <span class="blackout-star">✧</span>
+                </div>
+
+
+                <!-- =================================
+                     DESTINATION: LAND OF BLUE ROSES
+                ================================== -->
+                <div class="birthday-world" id="birthday-world">
+
+                    <div
+                        class="birthday-world-background"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="birthday-world-overlay"
+                        aria-hidden="true"
+                    ></div>
+
+
+                    <!-- WORLD TREE -->
+                    <div
+                        class="birthday-world-tree"
+                        aria-hidden="true"
+                    ></div>
+
+
+                    <!-- BLUE ROSE GARDEN -->
+                    <div
+                        class="blue-rose-garden"
+                        aria-hidden="true"
+                    >
+
+                        <div class="blue-rose rose-one"></div>
+                        <div class="blue-rose rose-two"></div>
+                        <div class="blue-rose rose-three"></div>
+                        <div class="blue-rose rose-four"></div>
+                        <div class="blue-rose rose-five"></div>
+                        <div class="blue-rose rose-six"></div>
+
+                    </div>
+
+
+                    <!-- MAGICAL ANIMALS -->
+                    <div
+                        class="birthday-animals"
+                        aria-hidden="true"
+                    >
+
+                        <div class="magical-animal white-deer">
+                            <span class="animal-antlers"></span>
+                            <span class="animal-body"></span>
+                            <span class="animal-glow"></span>
+                        </div>
+
+                        <div class="magical-animal silver-fox">
+                            <span class="animal-tail"></span>
+                            <span class="animal-body"></span>
+                            <span class="animal-glow"></span>
+                        </div>
+
+                        <div class="magical-animal moon-rabbit">
+                            <span class="animal-ears"></span>
+                            <span class="animal-body"></span>
+                            <span class="animal-glow"></span>
+                        </div>
+
+
+                        <div class="celestial-butterflies">
+
+                            <span class="butterfly butterfly-one">✧</span>
+                            <span class="butterfly butterfly-two">✧</span>
+                            <span class="butterfly butterfly-three">✧</span>
+
+                        </div>
+
+
+                        <div class="moon-swans">
+
+                            <span class="moon-swan swan-one">✧</span>
+                            <span class="moon-swan swan-two">✧</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WELCOME MESSAGE -->
+                    <div class="birthday-world-content">
+
+                        <p
+                            class="birthday-welcome-line"
+                            id="welcome-line-one"
+                            lang="en"
+                        >
+                            May your days bloom with joy, and your dreams shine beyond the stars.
+                        </p>
+
+                        <p
+                            class="birthday-welcome-line birthday-welcome-arabic"
+                            id="welcome-line-two"
+                            lang="ar"
+                            dir="rtl"
+                        >
+                            لتزهر أيامكِ فرحًا، ولتظل أحلامكِ مضيئةً كنجوم السماء.
+                        </p>
+
+                        <h1
+                            class="birthday-welcome-title"
+                            id="welcome-title"
+                            lang="en"
+                        >
+                            HAPPY BIRTHDAY, SANAE <span class="birthday-blue-heart" aria-label="blue heart">💙</span>
+                        </h1>
+
+                        <p
+                            class="birthday-welcome-subtitle birthday-welcome-arabic"
+                            id="welcome-subtitle"
+                            lang="ar"
+                            dir="rtl"
+                        >
+                            كل عام وأنتِ بخير يا سناء
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="birthday-world-label"
+                        id="birthday-world-label"
+                    >
+                        THE LAND OF BLUE ROSES
+                    </div>
+
+                    <!-- ASURA'S LETTER — APPEARS AFTER THE FINAL WORLD -->
+                    <button
+                        class="asura-envelope"
+                        id="asura-envelope"
+                        type="button"
+                        aria-label="Open a birthday message from Asura"
+                    >
+                        <img
+                            class="asura-envelope-image"
+                            src="assets/images/asura-envelope.png"
+                            alt="A sealed birthday letter from Asura"
+                            draggable="false"
+                            decoding="async"
+                        >
+                    </button>
+
+                    <div class="asura-letter-modal" id="asura-letter-modal" aria-hidden="true">
+                        <div class="asura-letter-card" role="dialog" aria-modal="true" aria-label="Birthday message from Asura">
+                            <button class="asura-letter-close" id="asura-letter-close" type="button" aria-label="Close message">×</button>
+                            <img
+                                class="asura-letter-image"
+                                src="assets/images/asura-message.png"
+                                alt="A birthday message from Asura"
+                                draggable="false"
+                                decoding="async"
+                            >
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="secondary-button birthday-return"
+                type="button"
+                data-screen="explore"
+            >
+                Return to the Gateways
+            </button>
+
+        </section>
+
+
+        <!-- =====================================
+             WHISPERS
+        ====================================== -->
+        <section class="screen" id="whispers" hidden>
+
+            <div class="section-heading">
+
+                <p class="eyebrow">A SEALED PATH</p>
+
+                <h2>Whispers</h2>
+
+                <p>
+                    A quiet place for messages among the stars.
+                </p>
+
+            </div>
+
+
+            <div class="whispers-content">
+
+                <div class="whispers-symbol">✉</div>
+
+                <h3>This gateway remains sealed.</h3>
+
+                <p>
+                    Its purpose will be revealed when the time is right.
+                </p>
+
+            </div>
+
+
+            <button
+                class="secondary-button"
+                type="button"
+                data-screen="explore"
+            >
+                Return to the Gateways
+            </button>
+
+        </section>
+
+
+        <!-- =====================================
+             ARCHITECT'S CHAMBER
+        ====================================== -->
+        <section class="screen" id="architect" hidden>
+
+            <div class="section-heading">
+
+                <p class="eyebrow">THE CREATOR'S SANCTUARY</p>
+
+                <h2>Architect's Chamber</h2>
+
+                <p>
+                    Shape the universe.
+                    Create places, preserve memories,
+                    and customize every experience.
+                </p>
+
+            </div>
+
+
+            <div class="editor-container">
+
+
+                <!-- EDITOR TABS -->
+                <div class="editor-tabs" role="tablist" aria-label="Architect Chamber sections">
+
+                    <button
+                        class="editor-tab active"
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="tab-identity"
+                        data-tab="identity"
+                    >Identity</button>
+
+                    <button
+                        class="editor-tab"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="tab-appearance"
+                        data-tab="appearance"
+                    >Appearance</button>
+
+                    <button
+                        class="editor-tab"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="tab-locations"
+                        data-tab="locations"
+                    >Locations</button>
+
+                    <button
+                        class="editor-tab"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="tab-memories"
+                        data-tab="memories"
+                    >Dreams</button>
+
+                    <button
+                        class="editor-tab"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="tab-settings"
+                        data-tab="settings"
+                    >Settings</button>
+
+                </div>
+
+
+                <!-- IDENTITY -->
+                <div class="editor-panel active" id="tab-identity" role="tabpanel">
+
+                    <h3>Universe Identity</h3>
+
+                    <label for="edit-name">Universe name</label>
+                    <input type="text" id="edit-name">
+
+                    <label for="edit-subtitle">Universe subtitle</label>
+                    <input type="text" id="edit-subtitle">
+
+                    <label for="edit-motto">Universe motto</label>
+                    <textarea id="edit-motto"></textarea>
+
+                </div>
+
+
+                <!-- APPEARANCE -->
+                <div class="editor-panel" id="tab-appearance" role="tabpanel">
+
+                    <h3>Appearance</h3>
+
+                    <label for="edit-theme">Main background colour</label>
+                    <input type="color" id="edit-theme">
+
+                    <p class="editor-note">
+                        More visual customization will be added here.
+                    </p>
+
+                </div>
+
+
+                <!-- LOCATIONS -->
+                <div class="editor-panel" id="tab-locations" role="tabpanel">
+
+                    <h3>Universe Locations</h3>
+
+                    <div id="editor-locations"></div>
+
+                    <div class="editor-add-form">
+
+                        <input
+                            type="text"
+                            id="new-location-name"
+                            placeholder="New location name"
+                        >
+
+                        <input
+                            type="text"
+                            id="new-location-description"
+                            placeholder="Short description"
+                        >
+
+                        <button
+                            class="primary-button"
+                            id="add-location"
+                            type="button"
+                        >
+                            Add Location
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DREAMS -->
+                <div class="editor-panel" id="tab-memories" role="tabpanel">
+
+                    <h3>Preserve a Dream</h3>
+
+                    <div id="editor-memories"></div>
+
+                    <div class="editor-add-form">
+
+                        <input
+                            type="text"
+                            id="new-memory-title"
+                            placeholder="Memory title"
+                        >
+
+                        <textarea
+                            id="new-memory-description"
+                            placeholder="Write something meaningful..."
+                        ></textarea>
+
+                        <button
+                            class="primary-button"
+                            id="add-memory"
+                            type="button"
+                        >
+                            Save Memory
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SETTINGS -->
+                <div class="editor-panel" id="tab-settings" role="tabpanel">
+
+                    <h3>Universe Settings</h3>
+
+                    <label class="setting-option">
+                        <input type="checkbox" id="setting-show-moon">
+                        Show the moon
+                    </label>
+
+                    <label class="setting-option">
+                        <input type="checkbox" id="setting-show-stars">
+                        Show the stars
+                    </label>
+
+                    <p class="editor-note">
+                        Your first version saves its configuration
+                        in this browser.
+                    </p>
+
+                </div>
+
+
+                <!-- EDITOR ACTIONS -->
+                <div class="editor-actions">
+
+                    <button
+                        class="primary-button"
+                        id="save-config"
+                        type="button"
+                    >
+                        Save Changes
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        id="export-config"
+                        type="button"
+                    >
+                        Export Universe
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        id="import-config"
+                        type="button"
+                    >
+                        Import Universe
+                    </button>
+
+                    <input
+                        type="file"
+                        id="import-file"
+                        accept=".json,application/json"
+                        hidden
+                    >
+
+                    <button
+                        class="danger-button"
+                        id="reset-config"
+                        type="button"
+                    >
+                        Reset Changes
+                    </button>
+
+                </div>
+
+
+                <p
+                    id="editor-status"
+                    class="editor-status"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+
+            <button
+                class="secondary-button back-button"
+                type="button"
+                data-screen="home"
+            >
+                Return Home
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <p>ASANÉLIA ✧ Where Memories Become Stars</p>
+    </footer>
+
+</body>
+</html>

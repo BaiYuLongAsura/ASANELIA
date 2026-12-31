@@ -1,0 +1,25 @@
+{
+    "id": "./",
+    "name": "ASANÉLIA — The Universe Beyond the Moon",
+    "short_name": "ASANÉLIA",
+    "description": "Where Dreams Begin, Myths Rise, and Memories Become Stars.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#050912",
+    "theme_color": "#050912",
+    "lang": "en",
+    "categories": [
+        "entertainment",
+        "lifestyle"
+    ],
+    "icons": [
+        {
+            "src": "assets/icons/asanelia-icon.png",
+            "sizes": "any",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
