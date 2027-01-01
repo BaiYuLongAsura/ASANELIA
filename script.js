@@ -1067,6 +1067,36 @@ document.addEventListener("DOMContentLoaded", () => {
         setStatus("Original configuration restored.");
     });
 
+
+
+    // Mobile navigation: hide on downward scroll, reveal on upward scroll.
+    const siteHeader = document.querySelector(".main-header");
+    let previousScrollY = window.scrollY;
+    let scrollDirectionTicking = false;
+
+    if (siteHeader) {
+        window.addEventListener("scroll", () => {
+            if (scrollDirectionTicking) return;
+            scrollDirectionTicking = true;
+
+            window.requestAnimationFrame(() => {
+                const currentY = window.scrollY;
+                const mobileView = window.matchMedia("(max-width: 820px)").matches;
+
+                if (!mobileView || currentY < 40) {
+                    siteHeader.classList.remove("header-hidden");
+                } else if (currentY > previousScrollY + 4) {
+                    siteHeader.classList.add("header-hidden");
+                } else if (currentY < previousScrollY - 4) {
+                    siteHeader.classList.remove("header-hidden");
+                }
+
+                previousScrollY = currentY;
+                scrollDirectionTicking = false;
+            });
+        }, { passive: true });
+    }
+
     // =========================================
     // INITIALIZE
     // =========================================

@@ -3119,3 +3119,84 @@ body.birthday-fullscreen .main-footer {
         font-size: clamp(1.15rem, 5vw, 1.55rem);
     }
 }
+
+
+/* ==========================================================================
+   MOBILE HOME & AUTO-HIDING HEADER
+   The navigation slides away while scrolling down and returns when scrolling up.
+   ========================================================================== */
+.main-header {
+    transition: transform 260ms ease;
+    will-change: transform;
+}
+
+.main-header.header-hidden {
+    transform: translateY(-110%);
+}
+
+@media (max-width: 820px) {
+    .main-header {
+        position: sticky;
+        top: 0;
+    }
+
+    #home {
+        min-height: 100svh;
+        min-height: 100dvh;
+        padding: clamp(24px, 5vh, 48px) 16px;
+    }
+
+    #home .home-world-art {
+        background: #050912;
+    }
+
+    #home .world-tree-image {
+        object-fit: contain;
+        object-position: center;
+        transform: none;
+    }
+
+    #home .home-content {
+        padding: 18px 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    #home {
+        min-height: 100svh;
+        min-height: 100dvh;
+        padding-top: 22px;
+        padding-bottom: 24px;
+    }
+
+    #home .world-tree-image {
+        object-fit: contain;
+        object-position: center;
+        transform: none;
+    }
+
+    #home .home-content {
+        padding: 12px 8px;
+    }
+
+    #home .main-title {
+        font-size: clamp(2.1rem, 10vw, 3.4rem);
+        letter-spacing: 0.12em;
+    }
+
+    #home .subtitle {
+        font-size: clamp(0.72rem, 3.2vw, 1rem);
+        letter-spacing: 0.12em;
+    }
+
+    #home .welcome-description {
+        font-size: clamp(0.88rem, 3.5vw, 1.05rem);
+        margin-bottom: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-header {
+        transition: none;
+    }
+}
